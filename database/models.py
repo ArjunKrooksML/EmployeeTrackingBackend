@@ -66,7 +66,7 @@ class Leave(Base):
     leave_type = Column(String(50), nullable=False)  # 'casual', 'sick', 'emergency'
     leave_date = Column(Date, nullable=False)
     day_type = Column(String(50), nullable=False)    # 'full', 'first_half', 'second_half'
-    status = Column(String(50), nullable=False, default="pending") # 'pending', 'approved', 'rejected'
+    status = Column(ENUM('pending', 'approved', 'rejected', name='leave_status_enum', create_type=False), nullable=False, default="pending")
     reason = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
